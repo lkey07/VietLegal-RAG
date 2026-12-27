@@ -11,5 +11,14 @@ dependencies = [
   "nltk==3.7",
 ]
 
+[project.optional-dependencies]
+qdrant = [
+  "qdrant-client>=1.21,<2",
+  "torch",
+  "transformers>=4.57,<5",
+  "sentencepiece",
+  "protobuf",
+]
+
 [tool.setuptools.packages.find]
 where = ["src"]
