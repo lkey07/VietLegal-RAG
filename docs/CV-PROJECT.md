@@ -4,7 +4,7 @@
 
 **VietLegal-RAG — Inference-Aligned Hierarchical RAG for Vietnamese Legal QA**
 
-*UIT Data Science Challenge 2026, Task 2 · Top 10 Public Leaderboard*
+*UIT Data Science Challenge 2026, Task 2 · Top 11 Private Leaderboard*
 
 *Python · PyTorch · Hugging Face Transformers/PEFT · QLoRA · SQLite FTS5
 BM25 · FAISS · AITeamVN/Vietnamese_Embedding · Vi-Qwen2-3B-RAG · Kaggle T4*
@@ -21,20 +21,20 @@ BM25 · FAISS · AITeamVN/Vietnamese_Embedding · Vi-Qwen2-3B-RAG · Kaggle T4*
   checkpoints, SHA-256 model/config/artifact identities, greedy 1,024-token
   generation, length-only fresh 1,536-token restarts, and conservative
   suffix-only repetition cleanup.
-- Reached **Top 10 on the public leaderboard** with a team-reported best public
-  METEOR of **0.5817**; achieved private METEOR **0.597327402** and private
-  ROUGE-L **0.586192885** over 1,918 questions.
+- Reached **Top 13 on the public leaderboard** with a team-reported best public
+  METEOR of **0.5817**, and **Top 11 on the private leaderboard** with METEOR
+  **0.597327402** and ROUGE-L **0.586192885** over 1,918 questions.
 
 ## One-line Vietnamese version
 
 **VietLegal-RAG** — xây dựng hệ thống hỏi–đáp pháp luật tiếng Việt kết hợp
 BM25+dense RRF, parent context theo Điều luật và inference-aligned Vi-Qwen
-QLoRA; đạt **Top 10 public leaderboard**, METEOR public **0,5817** và METEOR
-private **0,597327402**.
+QLoRA; đạt **Top 13 public leaderboard** (METEOR **0,5817**) và **Top 11 private
+leaderboard** (METEOR **0,597327402**).
 
 ## Result scope
 
 Public and private metrics were produced on different question sets and should
-not be treated as a paired comparison. The public placement is team-reported;
+not be treated as a paired comparison. Both placements are team-reported;
 the private metric is bound to the stored scoring artifact and submission hash
 documented in [`PRIVATE-BEST-E45.md`](PRIVATE-BEST-E45.md).
