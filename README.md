@@ -50,6 +50,38 @@ loại để nhường chỗ cho expansion.
 
 
 
+## Nâng cấp sau cuộc thi: Qdrant và reranker
+
+Phần này làm **sau khi cuộc thi kết thúc**. Điểm và thứ hạng ở trên thuộc bản đã
+nộp (SQLite FTS5, không reranker), không phải của phần này. Bản này chưa được
+chấm trên dữ liệu cuộc thi.
+
+`src/vietlegal_qdrant/` thay SQLite và FAISS bằng một collection Qdrant:
+
+- BM25 (sparse vector, IDF tính trên server) và `AITeamVN/Vietnamese_Embedding`
+  nằm chung một collection; mỗi nhánh lấy 40 kết quả và RRF chạy trong một request.
+- RRF cho cùng điểm với công thức `k=60` của bản đã nộp, có test đối chiếu.
+- Cross-encoder `AITeamVN/Vietnamese_Reranker` chấm lại các đoạn sau khi gộp.
+
+```bash
+pip install -e ".[qdrant]"
+docker run -d -p 127.0.0.1:6333:6333 qdrant/qdrant:v1.21.0
+```
+
+```python
+from qdrant_client import QdrantClient
+from vietlegal_qdrant.encoders import Embedder, Reranker
+from vietlegal_qdrant.store import LegalStore, Passage
+
+passages = [Passage("dieu-1", "Điều 1. ..."), Passage("dieu-2", "Điều 2. ...")]
+embedder, store = Embedder(), LegalStore(QdrantClient("http://127.0.0.1:6333"), "laws")
+store.build(passages, embedder.encode([p.text for p in passages]).numpy(), dimensions=1024)
+
+question = "..."
+hits = store.search_hybrid(question, embedder.encode([question])[0].tolist())
+best = Reranker().rerank(question, hits)[:12]
+```
+
 ## Tiến trình public
 
 | Bản | METEOR public | ROUGE-L public | Thay đổi chính |
